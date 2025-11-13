@@ -1,0 +1,32 @@
+---
+title: "getting-started"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{getting-started}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(hw4)
+```
+
+### build linear regression model with 'lm625()'
+
+`lm625()` allows you to build a linear regression model with input formula and data.
+For example, we can build the linear regression model with normal distributed X and Y:
+
+```{r}
+set.seed(1)
+d <- data.frame(y = rnorm(20), x = rnorm(20))
+fit <- lm625(y ~ x, data = d)
+str(fit)
+```
+
