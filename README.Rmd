@@ -13,20 +13,21 @@ knitr::opts_chunk$set(
 )
 ```
 
-# hw4
+# lm625
 
 <!-- badges: start -->
 <!-- badges: end -->
 
-The goal of hw4 is to ...
+*lm625 is a package that mimics the linear regression package stats::lm() with a formula interface and relevant methods (print.lm625, summary.lm625, coef.lm625, residuals.lm625, fitted.lm625).*
+It fits OLS via a numerically stable QR decomposition, returning coefficients, standard errors, t-tests, R² / adjusted R², fitted values, residuals.
 
 ## Installation
 
-You can install the development version of hw4 from [GitHub](https://github.com/) with:
+You can install the development version of lm625 from [GitHub](https://github.com/) with:
 
-``` r
-# install.packages("pak")
-pak::pak("Tiantian-Lian/tiantil.hw4")
+``` {r}
+# install.packages("devtools")
+devtools::install_github("Tiantian-Lian/tiantil.hw4", build_vignettes = TRUE)
 ```
 
 ## Example
@@ -35,21 +36,47 @@ This is a basic example which shows you how to solve a common problem:
 
 ```{r example}
 library(hw4)
-## basic example code
+
+# example 1
+set.seed(1)
+d_1 <- data.frame(y = rnorm(20), x = rnorm(20))
+model_1 <- lm625(y ~ x, data = d_1)
+
+summary(model_1)
+residuals(model_1)
+fitted(model_1)
+coef(model_1)
+print(model_1)
+
+# example 2
+set.seed(2)
+d_2 <- data.frame(x = rnorm(40))
+d_2$y <- 1 + 2*d_2$x + rnorm(40, 0, 0.5)
+model_2 <- lm625(y ~ x, data = d_2)
+
+summary(model_1)
+residuals(model_1)
+fitted(model_1)
+coef(model_1)
+print(model_1)
+  
+
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
+## Consistency with stats::lm()
 
-```{r cars}
-summary(cars)
+```{r}
+fit_base <- stats::lm(y ~ x, data = d_2)
+
+all.equal(unname(coef(model_2)), unname(coef(fit_base)), tol = 1e-8)
+all.equal(unname(fitted(model_2)), unname(fitted(fit_base)), tol = 1e-8)
 ```
 
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
+## Learn more
 
-You can also embed plots, for example:
+A longer walk-through (including a small bench::mark() performance comparison) is available in the vignette:
 
-```{r pressure, echo = FALSE}
-plot(pressure)
+```{r}
+browseVignettes("hw4")
 ```
 
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.

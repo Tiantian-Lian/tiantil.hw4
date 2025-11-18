@@ -1,10 +1,10 @@
 ---
-title: "getting-started"
+title: "Tutorial"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{getting-started}
+  %\VignetteIndexEntry{hw4 tutorial}
   %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
+  %\VignetteEncoding[utf8]{inputenc}
 ---
 
 ```{r, include = FALSE}
@@ -18,15 +18,81 @@ knitr::opts_chunk$set(
 library(hw4)
 ```
 
-### build linear regression model with 'lm625()'
+### To use the function 'lm625()'
 
-`lm625()` allows you to build a linear regression model with input formula and data.
-For example, we can build the linear regression model with normal distributed X and Y:
+`lm625()` allows you to build a linear regression model with input formula and data like below examples.
 
 ```{r}
+# example 1
 set.seed(1)
-d <- data.frame(y = rnorm(20), x = rnorm(20))
-fit <- lm625(y ~ x, data = d)
-str(fit)
+d_1 <- data.frame(y = rnorm(20), x = rnorm(20))
+model_1 <- lm625(y ~ x, data = d_1)
+
+summary(model_1)
+residuals(model_1)
+fitted(model_1)
+coef(model_1)
+print(model_1)
+
+# example 2
+set.seed(2)
+d_2 <- data.frame(x = rnorm(40))
+d_2$y <- 1 + 2*d_2$x + rnorm(40, 0, 0.5)
+model_2 <- lm625(y ~ x, data = d_2)
+
+summary(model_1)
+residuals(model_1)
+fitted(model_1)
+coef(model_1)
+print(model_1)
+
+```
+
+### Comparison(s) against the original R functions on simulated or real datasets to demonstrate both the correctness (e.g., via all.equal())
+
+```{r}
+
+set.seed(4)
+n <- 300
+d <- data.frame(x1 = rnorm(n), x2 = rnorm(n))
+d$y <- 1 - 0.5*d$x1 + 2*d$x2 + rnorm(n, 0, 0.5)
+
+fit_pkg  <- lm625(y ~ x1 + x2, data = d)
+fit_base <- stats::lm(y ~ x1 + x2, data = d)
+
+all.equal(coef(fit_pkg),   coef(fit_base),   tol = 1e-8)
+all.equal(as.vector(fit_pkg$fitted.values), as.vector(fitted(fit_base)), tol = 1e-8)
+
+# sm_pkg  <- summary(fit_pkg)$coefficients
+# sm_base <- summary(fit_base)$coefficients
+# all.equal(unname(sm_pkg[,1]), unname(sm_base[,1]), tol = 1e-6) 
+# all.equal(unname(sm_pkg[,2]), unname(sm_base[,2]), tol = 1e-6)  
+# all.equal(unname(sm_pkg[,3]), unname(sm_base[,3]), tol = 1e-6)  
+
+```
+
+### Comparison(s) against the original R functions on simulated or real datasets to demonstrate  the efficiency (e.g.,via bench::mark()) of the implemented functions.
+
+```{r}
+if (requireNamespace("bench", quietly = TRUE)) {
+library(bench)
+
+sim_once <- function(n = 5000, p = 5) {
+X <- replicate(p, rnorm(n)); colnames(X) <- paste0("x", 1:p)
+d <- as.data.frame(X)
+beta <- seq_len(p) / p
+d$y <- 1 + as.matrix(d) %*% beta + rnorm(n)
+d
+}
+
+bm <- bench::mark(
+ours = { d <- sim_once(4000, 5); lm625(y ~ x1 + x2 + x3 + x4 + x5, data = d) },
+base = { d <- sim_once(4000, 5); stats::lm(y ~ x1 + x2 + x3 + x4 + x5, data = d) },
+iterations = 20,
+check = FALSE
+)
+bm
+}
+
 ```
 
