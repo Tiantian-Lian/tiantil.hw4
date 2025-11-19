@@ -14,6 +14,7 @@ lm625(formula, data)
 \value{
 An object of class \code{"lm625"} with components:
 \describe{
+\item{call}{The original function call.}
 \item{terms}{The model terms object, as produced by \code{terms()}.}
 \item{coefficients}{A named numeric vector of estimated regression
 coefficients.}
@@ -22,15 +23,10 @@ coefficients.}
 \item{sigma2}{The residual variance estimate \eqn{\hat\sigma^2}.}
 \item{var.coefficients}{The estimated covariance matrix
 \eqn{\widehat{\mathrm{Var}}(\hat\beta)}.}
-\item{df}{A length-2 named numeric vector containing the residual
-and total degrees of freedom.}
-\item{n}{The sample size.}
-\item{rank}{The rank of the design matrix \eqn{X}.}
+\item{df.residual}{Residual degrees of freedom \eqn{n - \mathrm{rank}(X)}.}
 \item{r.squared}{The coefficient of determination \eqn{R^2}.}
 \item{adj.r.squared}{The adjusted \eqn{R^2}.}
-\item{model}{The model frame used to fit the model.}
-\item{X}{The design matrix.}
-\item{Y}{The response vector.}
+\item{rank}{The column rank of the design matrix \eqn{X}.}
 }
 }
 \description{
@@ -54,17 +50,15 @@ matrix of the coefficient estimator is
 }
 \examples{
 set.seed(1)
-d_1 <- data.frame(y = rnorm(20), x = rnorm(20))
+d_1 <- data.frame(y = rnorm(10), x = rnorm(10))
 model_1 <- lm625(y ~ x, data = d_1)
-summary(model_1)
-residuals(model_1)
-fitted(model_1)
-coef(model_1)
 
 set.seed(2)
 d_2 <- data.frame(x = rnorm(40))
 d_2$y <- 1 + 2 * d_2$x + rnorm(40, 0, 0.5)
 model_2 <- lm625(y ~ x, data = d_2)
-summary(model_2)
+
+d_3 <- data.frame(iris)
+model_3 <- lm625(iris$Sepal.Length ~ iris$Sepal.Width, data = d_3)
 
 }
