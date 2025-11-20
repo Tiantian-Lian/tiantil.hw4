@@ -16,10 +16,13 @@ knitr::opts_chunk$set(
 # hw4
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/Tiantian-Lian/tiantil.hw4/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Tiantian-Lian/tiantil.hw4/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/Tiantian-Lian/tiantil.hw4/graph/badge.svg)](https://app.codecov.io/gh/Tiantian-Lian/tiantil.hw4)
 <!-- badges: end -->
 
-*hw4 is a package that mimics the linear regression function stats::lm() by function lm625() and then pints the statistics of the generated model by method summary.lm625().*
-lm625() fits OLS via a numerically stable QR decomposition, returning an object in lm625 type with linear regression statistics like coefficients, residuals, fitted values, sigma², variance of coefficients, degree freedom of residuals, R², adjusted R².
+*hw4 is a package that mimics the linear regression function stats::lm() by function lm625() and then prints the summary for statistics of the generated model by function summary.lm625().*
+
+lm625() fits OLS via a numerically stable QR decomposition, returning an object with lm625 type including linear regression statistics like coefficients, residuals, fitted values, sigma², variance of coefficients, degree freedom of residuals, R², adjusted R².
 And then summary.lm625() prints the summary of these linear regression statistics and generate t-tests for coefficients and F-test for the full model.
 
 ## Installation

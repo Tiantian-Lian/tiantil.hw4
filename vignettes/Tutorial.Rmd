@@ -107,8 +107,8 @@ d <- sim_once(5000, 5)
 
 # comparisons for lm625()
 result <- bench::mark(
-  my_pkg = lm625(y ~ x1 + x2 + x3 + x4 + x5, data = d),
-  base   = stats::lm(y ~ x1 + x2 + x3 + x4 + x5, data = d),
+  my_pkg  = lm625(y ~ x1 + x2 + x3 + x4 + x5, data = d),
+  base  = stats::lm(y ~ x1 + x2 + x3 + x4 + x5, data = d),
   check = FALSE,
   gc = TRUE
 )
@@ -116,11 +116,13 @@ result <- bench::mark(
 # comparisons for summary.lm625()
 
 result_sum <- bench::mark(
-  my_pkg = { fit <- lm625(y ~ x1 + x2 + x3 + x4 + x5, data = d); summary.lm625(fit) },
-  base   = { fit <- stats::lm(y ~ x1 + x2 + x3 + x4 + x5, data =d); summary(fit) },
-  check = FALSE,
+  my_pkg = { fit <- lm625(y ~ x1 + x2 + x3 + x4 + x5, data = d); capture.output(summary.lm625(fit)) },
+  base   = { fit <- stats::lm(y ~ x1 + x2 + x3 + x4 + x5, data =d); summary(fit) }, check = FALSE, 
   gc = TRUE
 )
+
+
+
 
 print(result)
 print(result_sum)
